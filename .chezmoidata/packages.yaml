@@ -92,7 +92,7 @@ packages:
       - "pnpm"
       - "poetry"
       - "poppler"
-      - "postgresql@17"
+      #- "postgresql@17"
       - "pre-commit"
       - "prettier"
       - "qemu"
