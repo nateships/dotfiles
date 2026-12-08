@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-chezmoi source directory for macOS dotfiles. No build/test/lint — editing files here changes nothing until applied to `$HOME`. Bootstrap on a new machine: `sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply cfsnate`.
+chezmoi source directory for macOS dotfiles. No build/test/lint — editing files here changes nothing until applied to `$HOME`. Bootstrap on a new machine: `sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply nateships`.
 
 ## Core workflow
 
@@ -41,6 +41,8 @@ Templates use `{{ .name }}` / `{{ .email }}` from `.chezmoi.toml.tmpl` prompts a
 - **Drift detection**: `~/.local/bin/brew-diff` (source: `dot_local/bin/executable_brew-diff`) reports installed packages missing from `packages.yaml` and vice versa.
 - **External deps**: `.chezmoiexternal.toml` clones zsh plugins/themes and tmux config into `~/.config/...` (refreshed every 168h). These are not vendored in git.
 - **Secrets**: Slack token is read from the macOS Keychain via `{{ keyring "slack_status" "token" }}` in `private_dot_slack_status.conf.tmpl`. `run_once_before_ensure-slack-token.sh` prompts for it on first apply. Rotate: `chezmoi secret keyring set --service=slack_status --user=token`. Never hardcode the token in a source file.
+- **Claude settings**: `~/.claude/settings.json` is not a plain file. `private_dot_claude/modify_settings.json.tmpl` merges `private_dot_claude/.settings.managed.json` over the live file with jq. The managed file holds only the stable keys (`env`, `attribution`, `permissions.defaultMode`, `hooks`, `statusLine`, `worktree`). All other keys (model and UI preferences, plugins, `autoMode`, `permissions.allow`, `remote`) stay on the machine and out of this public repo, so changes that Claude Code makes to them are not drift. To capture live changes, run `claude-settings-capture` (source: `dot_local/bin/executable_claude-settings-capture`). Never `chezmoi add ~/.claude/settings.json`: it replaces the modify script and publishes the machine-only keys.
+- **Machine-only SSH hosts**: the managed `~/.ssh/config` includes `~/.ssh/config.local`, which chezmoi does not manage. Put host entries that must not be public there.
 - **Bootstrap script order**: `run_once_before` (homebrew install → omz install → slack token) run before files are written; `run_once_after` (set zsh as login shell → symlink oh-my-tmux config) run after.
 
 ## Shell config layout
