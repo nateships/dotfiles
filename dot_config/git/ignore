@@ -1,8 +1,6 @@
+# Editor and OS noise only. Build output belongs in each repo's .gitignore.
 **/.claude/settings.local.json
-
-# ── GSD baseline (auto-generated) ──
-.gsd
-.gsd-id
+.DS_Store
 Thumbs.db
 *.swp
 *.swo
@@ -10,14 +8,3 @@ Thumbs.db
 .idea/
 .vscode/
 *.code-workspace
-.next/
-dist/
-build/
-__pycache__/
-*.pyc
-.venv/
-venv/
-target/
-vendor/
-coverage/
-tmp/
