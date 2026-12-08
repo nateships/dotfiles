@@ -1,0 +1,7 @@
+#!/bin/sh
+# chezmoi runs this script to make ~/.claude/settings.json.
+# Input: the live file. Output: the new file.
+# The keys in .settings.managed.json come from this repository.
+# All other keys in the live file stay the same.
+# This script does not remove a key from the live file.
+exec jq -s --slurpfile managed "{{ .chezmoi.sourceDir }}/private_dot_claude/.settings.managed.json" '(.[0] // {}) * $managed[0]'

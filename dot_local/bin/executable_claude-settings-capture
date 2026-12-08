@@ -1,0 +1,7 @@
+#!/bin/sh
+# Copy the repository-owned keys of the live Claude settings into the chezmoi source.
+# All other keys stay on this machine only. They do not go into the repository.
+# Do not use `chezmoi add` for ~/.claude/settings.json. It replaces the modify script.
+src="${CHEZMOI_SOURCE_DIR:-$HOME/.local/share/chezmoi}"
+jq '{env, attribution, permissions: {defaultMode: .permissions.defaultMode}, hooks, statusLine, worktree}' \
+  "$HOME/.claude/settings.json" > "$src/private_dot_claude/.settings.managed.json"
