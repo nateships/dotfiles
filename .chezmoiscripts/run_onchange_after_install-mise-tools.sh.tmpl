@@ -2,9 +2,10 @@
 #!/bin/sh
 
 # Provision mise-managed runtimes/tools (bun, node, etc.) on a fresh machine.
-# Runs after Homebrew installs `mise` (run_onchange_install-packages, same
-# apply stage, sorts earlier) and after chezmoi writes ~/.config/mise/config.toml.
-# Re-runs whenever the tracked mise tool list changes.
+# This script runs after the package script (run_install-packages) installs
+# `mise` and after chezmoi writes ~/.config/mise/config.toml. The package script
+# runs in the stage that writes the files. This script runs in the stage after it.
+# This script runs again each time the tracked mise tool list changes.
 #
 # mise config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
 
