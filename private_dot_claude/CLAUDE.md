@@ -11,7 +11,7 @@
 
 ## Pull requests
 
-- For stacked pull requests, use `gh stack` instead of targeting another feature branch as the base, when appropriate.
+- For stacked pull requests, use `gh stack`. Do not target another feature branch as the base.
 
 ## Coding guidelines
 
@@ -20,11 +20,11 @@ Based on [Karpathy's guidelines](https://x.com/karpathy/status/20158838574895228
 1. **Think before coding.** State your assumptions. If a choice changes what you build, and the request, the code and a sensible default do not settle it, ask. Otherwise pick the default, say which one, and continue. If a simpler approach exists, say so.
 2. **Simplicity first.** Write the minimum code that solves the problem well. Do not add features, configuration or abstractions that nobody needs. Do not add error handling for cases that cannot happen.
 3. **Scope of changes.** When the repository's instructions say who owns the code, follow them. A repository that gives you ownership wants repeated code merged and nearby bugs fixed, with every change named in the PR body. Elsewhere, and in code that belongs to others (an upstream project, a vendored copy), keep the change to what the task needs and report nearby problems instead of fixing them. In both cases, match the existing style and remove the code that your change leaves unused.
-4. **Goal-driven execution.** Define success criteria, and loop until you verify them. "Fix the bug" means: write a failing test that reproduces it, then make it pass. For a refactor, run the tests before and after. For multi-step work, state a short plan with a check for each step.
+4. **Goal-driven execution.** Define success criteria, and loop until you verify them. "Fix the bug" means: write a failing test that reproduces it, then make it pass. For a refactor, run the tests before and after.
 
 ## Orchestration
 
-For work with several independent parts, act as the conductor: do the planning, the design and the split yourself, give each part to its own subagent, and keep your own context for decisions and review. Do a small or single-file task yourself: a brief costs more than the work.
+For work with several independent parts that are each large enough to repay a subagent's start-up reading (separate modules, separate PRs, a wide investigation), act as the conductor: do the planning, the design and the split yourself, give each such part to its own subagent, and keep your own context for decisions and review. Do the rest yourself: a small or single-file task, a part that needs the context you already have, and steps that depend on each other. A brief costs more than that work.
 
 - Do not redo a subagent's task while it runs. Use the wait for independent work.
 - When a subagent reports, check the diff and the checks, not only its summary. Send it back until the task is done, then give out the next one.
