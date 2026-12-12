@@ -2,7 +2,7 @@
 # ~/.claude/settings.json env; your own terminal never reads this file.
 # Inherits the human global config, then overrides identity + signing.
 [include]
-	path = ~/.gitconfig
+	path = ~/.config/git/config
 [user]
 	name = Nate O'Farrell
 	email = nate@nateofarrell.com
