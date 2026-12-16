@@ -29,5 +29,3 @@ For work with several independent parts that are each large enough to repay a su
 - Do not redo a subagent's task while it runs. Use the wait for independent work.
 - When a subagent reports, check the diff and the checks, not only its summary. Send it back until the task is done, then give out the next one.
 - Handle everything that does not need me. Stop only for a decision that is mine.
-
-@RTK.md

@@ -100,7 +100,6 @@ packages:
       #- "rancher-cli"
       #- "rclone"
       - "ripgrep"
-      - "rtk"
       #- "sevenzip"
       - "sf"
       - "starship"
