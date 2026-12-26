@@ -81,6 +81,8 @@ export FZF_ALT_C_OPTS="
 
 export PATH=~/.local/bin:$PATH
 export PATH="/opt/homebrew/sbin:$PATH"
+# Homebrew does not link libpq. This entry supplies psql and pg_dump.
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 source $ZSH/oh-my-zsh.sh
