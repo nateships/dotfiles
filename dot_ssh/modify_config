@@ -1,0 +1,36 @@
+#!/bin/sh
+# chezmoi runs this script to make ~/.ssh/config.
+# Input: the live file. Output: the new file.
+# This script writes the lines from the start marker to the end marker.
+# All other lines in the live file stay the same, because other programs also write to it.
+# If the live file has no markers, the managed lines go at the top.
+# ssh uses the first value that it finds, so the managed lines have priority there.
+start='# chezmoi: start of managed lines'
+end='# chezmoi: end of managed lines'
+managed="$(cat << 'EOF'
+# Added by OrbStack: 'orb' SSH host for Linux machines
+# This only works if it's at the top of ssh_config (before any Host blocks).
+# This won't be added again if you remove it.
+Include ~/.orbstack/ssh/config
+
+# Host entries for this machine only. chezmoi does not manage this file.
+Include ~/.ssh/config.local
+
+Host *
+  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+  StrictHostKeyChecking no
+  UserKnownHostsFile=/dev/null
+EOF
+)"
+export start end managed
+exec awk '
+    $0 == ENVIRON["start"] { before = before after; after = ""; skip = 1; next }
+    $0 == ENVIRON["end"] { skip = 0; next }
+    !skip { after = after $0 "\n" }
+    END {
+        if (skip) {
+            print "~/.ssh/config: the end marker is missing" > "/dev/stderr"
+            exit 1
+        }
+        printf "%s%s\n%s\n%s\n%s", before, ENVIRON["start"], ENVIRON["managed"], ENVIRON["end"], after
+    }'
